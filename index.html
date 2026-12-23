@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART BRAIN Official | Saleet Ansari</title>
+<meta name="description" content="Play brain games, solve puzzles and challenge your memory with SMART BRAIN Official.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080d1e;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #101a35;
+  border-bottom: 1px solid #26365e;
+}
+
+.logo {
+  color: #9aabff;
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.header-btn {
+  background: #263968;
+  color: white;
+  border: 1px solid #5269aa;
+  padding: 9px 12px;
+  border-radius: 8px;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+.hero {
+  text-align: center;
+  padding: 38px 10px;
+}
+
+.brain {
+  font-size: 75px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: 34px;
+  color: #a6b5ff;
+  letter-spacing: 2px;
+}
+
+.hero p {
+  color: #b9c5e8;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+.tagline {
+  color: #ffcf70 !important;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 20px 0 30px;
+}
+
+.stat {
+  background: #151f3e;
+  padding: 18px 5px;
+  border-radius: 13px;
+  text-align: center;
+  border: 1px solid #2b3c69;
+}
+
+.stat h2 {
+  color: #ffd36f;
+  font-size: 23px;
+}
+
+.stat p {
+  color: #b9c5e8;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.section-title {
+  margin: 25px 0 15px;
+  font-size: 22px;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+
+.game {
+  background: #151f3e;
+  border: 1px solid #2b3c69;
+  border-radius: 15px;
+  padding: 20px 12px;
+  text-align: center;
+  transition: 0.2s;
+}
+
+.game:hover {
+  border-color: #8498ff;
+  transform: translateY(-3px);
+}
+
+.game .emoji {
+  font-size: 38px;
+}
+
+.game h3 {
+  margin: 10px 0 7px;
+}
+
+.game p {
+  font-size: 12px;
+  color: #b9c5e8;
+}
+
+.game button {
+  margin-top: 14px;
+  width: 100%;
+}
+
+button {
+  background: #657fff;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.secondary {
+  background: #28375e;
+  margin-top: 10px;
+}
+
+.progress-box {
+  background: #151f3e;
+  border-radius: 14px;
+  padding: 18px;
+  margin-top: 25px;
+  border: 1px solid #2b3c69;
+}
+
+.progress-bg {
+  height: 10px;
+  background: #293657;
+  border-radius: 20px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #8b9cff;
+  transition: 0.3s;
+}
+
+#gameArea {
+  display: none;
+  background: #151f3e;
+  border: 1px solid #5369a7;
+  border-radius: 16px;
+  padding: 22px;
+  margin-top: 25px;
+  text-align: center;
+}
+
+#gameArea h2 {
+  color: #aab9ff;
+  margin-bottom: 15px;
+}
+
+#gameQuestion {
+  font-size: 20px;
+  line-height: 1.6;
+  margin: 18px 0;
+}
+
+#gameInput {
+  background: #0a1228;
+  color: white;
+  border: 1px solid #657fff;
+  padding: 13px;
+  width: 100%;
+  border-radius: 9px;
+  margin-bottom: 12px;
+  font-size: 17px;
+  text-align: center;
+}
+
+#gameMessage {
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 10px;
+  color: #98a8ce;
+  font-size: 12px;
+  line-height: 2;
+}
+
+@media(max-width:400px) {
+  .hero h1 {
+    font-size: 27px;
+  }
+  .game {
+    padding: 16px 8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🧠 SMART BRAIN</div>
+  <button class="header-btn" onclick="changeLanguage()" id="langBtn">
+    हिन्दी
+  </button>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="brain">🧠</div>
+  <h1>SMART BRAIN</h1>
+  <p class="tagline">PLAY • THINK • TRAIN • GROW</p>
+  <p id="welcome">
+    Welcome to your brain training platform!
+    Challenge yourself with fun games.
+  </p>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <h2 id="xp">0</h2>
+    <p>⭐ XP POINTS</p>
+  </div>
+  <div class="stat">
+    <h2 id="level">1</h2>
+    <p>🏆 LEVEL</p>
+  </div>
+  <div class="stat">
+    <h2 id="played">0</h2>
+    <p>🎮 GAMES PLAYED</p>
+  </div>
+</section>
+
+<h2 class="section-title" id="chooseTitle">
+  Choose Your Challenge
+</h2>
+
+<section class="games">
+
+  <div class="game">
+    <div class="emoji">🧠</div>
+    <h3 id="memoryTitle">Memory Game</h3>
+    <p id="memoryDesc">Remember the numbers</p>
+    <button onclick="startGame('memory')" id="memoryBtn">
+      PLAY NOW
+    </button>
+  </div>
+
+  <div class="game">
+    <div class="emoji">💡</div>
+    <h3 id="logicTitle">Logic Puzzle</h3>
+    <p id="logicDesc">Test your thinking</p>
+    <button onclick="startGame('logic')" id="logicBtn">
+      PLAY NOW
+    </button>
+  </div>
+
+  <div class="game">
+    <div class="emoji">🔢</div>
+    <h3 id="mathTitle">Math Challenge</h3>
+    <p id="mathDesc">Solve the calculation</p>
+    <button onclick="startGame('math')" id="mathBtn">
+      PLAY NOW
+    </button>
+  </div>
+
+  <div class="game">
+    <div class="emoji">🎯</div>
+    <h3 id="focusTitle">Focus Game</h3>
+    <p id="focusDesc">Count the target symbols</p>
+    <button onclick="startGame('focus')" id="focusBtn">
+      PLAY NOW
+    </button>
+  </div>
+
+</section>
+
+<section class="progress-box">
+  <h3 id="progressTitle">🏆 Your Progress</h3>
+  <p id="progressText">Keep playing to earn XP!</p>
+  <div class="progress-bg">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</section>
+
+<section id="gameArea">
+  <h2 id="gameHeading">Your Challenge</h2>
+  <div id="gameQuestion"></div>
+  <input id="gameInput" placeholder="Enter your answer">
+  <button onclick="checkAnswer()" id="submitBtn">
+    SUBMIT ANSWER
+  </button>
+  <p id="gameMessage"></p>
+  <button class="secondary" onclick="closeGame()" id="closeBtn">
+    CLOSE GAME
+  </button>
+</section>
+
+</main>
+
+<footer>
+  <strong>SMART BRAIN OFFICIAL</strong><br>
+  Created by Saleet Ansari<br>
+  PLAY • THINK • TRAIN • GROW<br>
+  © 2026 SMART BRAIN
+</footer>
+
+<script>
+
+let xp = Number(localStorage.getItem("smartXP")) || 0;
+let played = Number(localStorage.getItem("smartPlayed")) || 0;
+let currentAnswer = "";
+let currentGame = "";
+let hindi = false;
+
+function updateStats() {
+  let level = Math.floor(xp / 50) + 1;
+  let progress = xp % 50;
+
+  document.getElementById("xp").innerText = xp;
+  document.getElementById("level").innerText = level;
+  document.getElementById("played").innerText = played;
+  document.getElementById("progressFill").style.width =
+    (progress * 2) + "%";
+
+  document.getElementById("progressText").innerText =
+    progress + " / 50 XP to next level";
+
+  localStorage.setItem("smartXP", xp);
+  localStorage.setItem("smartPlayed", played);
+}
+
+function startGame(type) {
+  currentGame = type;
+
+  let area = document.getElementById("gameArea");
+  let question = document.getElementById("gameQuestion");
+  let input = document.getElementById("gameInput");
+  let message = document.getElementById("gameMessage");
+
+  area.style.display = "block";
+  input.style.display = "block";
+  input.value = "";
+  message.innerText = "";
+
+  document.getElementById("gameHeading").innerText =
+    type.toUpperCase() + " CHALLENGE";
+
+  if (type === "memory") {
+    let nums = [];
+
+    for (let i = 0; i < 5; i++) {
+      nums.push(Math.floor(Math.random() * 9) + 1);
+    }
+
+    currentAnswer = nums.join("");
+
+    question.innerHTML =
+      "<h2>Remember these numbers!</h2>" +
+      "<div style='font-size:32px;color:#ffd36f'>" +
+      nums.join(" ") + "</div>" +
+      "<p>Remember the sequence and enter it after it disappears.</p>";
+
+    input.style.display = "none";
+    document.getElementById("submitBtn").style.display = "none";
+
+    setTimeout(() => {
+      question.innerHTML =
+        "<h2>Now enter the numbers!</h2>";
+
+      input.style.display = "block";
+      document.getElementById("submitBtn").style.display = "block";
+      input.focus();
+    }, 4000);
+  }
+
+  else if (type === "logic") {
+    currentAnswer = "40";
+
+    question.innerHTML =
+      "What comes next?<br><br>" +
+      "<strong style='color:#ffd36f;font-size:26px'>" +
+      "2, 4, 8, 16, ?</strong>";
+  }
+
+  else if (type === "math") {
+    let a = Math.floor(Math.random() * 20) + 1;
+    let b = Math.floor(Math.random() * 20) + 1;
+
+    currentAnswer = String(a + b);
+
+    question.innerHTML =
+      "Solve this calculation:<br><br>" +
+      "<strong style='color:#ffd36f;font-size:28px'>" +
+      a + " + " + b + " = ?</strong>";
+  }
+
+  else if (type === "focus") {
+    let symbols = [];
+    let count = 0;
+
+    for (let i = 0; i < 15; i++) {
+      let symbol = Math.random() < 0.4 ? "⭐" : "🔵";
+
+      if (symbol === "⭐") count++;
+      symbols.push(symbol);
+    }
+
+    currentAnswer = String(count);
+
+    question.innerHTML =
+      "Count how many ⭐ stars you can see:<br><br>" +
+      "<div style='font-size:29px;line-height:2'>" +
+      symbols.join(" ") + "</div>";
+  }
+
+  area.scrollIntoView({behavior:"smooth"});
+}
+
+function checkAnswer() {
+  let input = document.getElementById("gameInput");
+  let message = document.getElementById("gameMessage");
+
+  let userAnswer = input.value.trim();
+
+  if (!userAnswer) {
+    message.innerText = "Please enter your answer!";
+    return;
+  }
+
+  if (userAnswer === currentAnswer) {
+    xp += 10;
+    played += 1;
+
+    message.innerHTML =
+      "🎉 Correct Answer! You earned +10 XP!";
+
+    updateStats();
+
+    document.getElementById("submitBtn").disabled = true;
+  } else {
+    message.innerHTML =
+      "Good try! Correct answer: " + currentAnswer;
+
+    played += 1;
+    updateStats();
+
+    document.getElementById("submitBtn").disabled = true;
+  }
+}
+
+function closeGame() {
+  document.getElementById("gameArea").style.display = "none";
+  document.getElementById("submitBtn").disabled = false;
+}
+
+function changeLanguage() {
+  hindi = !hindi;
+
+  document.getElementById("langBtn").innerText =
+    hindi ? "English" : "हिन्दी";
+
+  document.getElementById("welcome").innerText =
+    hindi
+    ? "SMART BRAIN mein aapka swagat hai! Mazedaar games khelo aur apne dimaag ko challenge karo."
+    : "Welcome to your brain training platform! Challenge yourself with fun games.";
+
+  document.getElementById("chooseTitle").innerText =
+    hindi ? "Apna Challenge Chuno" : "Choose Your Challenge";
+
+  document.getElementById("memoryTitle").innerText =
+    hindi ? "Yaadash Game" : "Memory Game";
+
+  document.getElementById("logicTitle").innerText =
+    hindi ? "Logic Paheli" : "Logic Puzzle";
+
+  document.getElementById("mathTitle").innerText =
+    hindi ? "Ganit Challenge" : "Math Challenge";
+
+  document.getElementById("focusTitle").innerText =
+    hindi ? "Dhyan Game" : "Focus Game";
+
+  document.getElementById("memoryDesc").innerText =
+    hindi ? "Numbers yaad karo" : "Remember the numbers";
+
+  document.getElementById("logicDesc").innerText =
+    hindi ? "Apni soch aazmao" : "Test your thinking";
+
+  document.getElementById("mathDesc").innerText =
+    hindi ? "Ganit hal karo" : "Solve the calculation";
+
+  document.getElementById("focusDesc").innerText =
+    hindi ? "Nishan gino" : "Count the target symbols";
+
+  document.getElementById("progressTitle").innerText =
+    hindi ? "🏆 Aapki Pragati" : "🏆 Your Progress";
+}
+
+updateStats();
+
+</script>
+
+</body>
+</html
